@@ -43,16 +43,17 @@ public class Hotel {
 
     
     public String checkIn(int capacidad, Persona titular, ArrayList<Persona> ocupantes){
-        Habitacion h = buscarLibre(capacidad);
-        if(h == null){
+        if (ocupantes.size() != capacidad - 1){     //la lista de ocupantes no coincide con la capacidad pedida (capacidad - 1, sin contar al titular)
             return null;
         }
 
-        if(!h.ocupar(titular,ocupantes)){   // ocupar() valida que la cantidad de ocupantes coincida con la capacidad - 1; si no coincide, no ocupa y se informa el error
-            return null;                    
+        Habitacion h = buscarLibre(capacidad);
+        if(h == null){                              //no hay habitaciones libres de esa capacidad
+            return null;
         }
-        
-        return h.getCodigo();           //retorna el codigo de la habitacion
+
+        h.ocupar(titular,ocupantes);                //ocupa la habitacion con el titular y los ocupantes
+        return h.getCodigo();                       //retorna el codigo de la habitacion asignada
     }
 
 

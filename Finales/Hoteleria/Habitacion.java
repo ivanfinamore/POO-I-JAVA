@@ -24,14 +24,9 @@ public abstract class Habitacion {
     }
 
 
-    public boolean ocupar(Persona titular, ArrayList <Persona> ocupantes){
-        if (estaOcupada() || ocupantes.size() != (getCapacidad() - 1)){
-            return false;               
-        }
-
+    public void ocupar(Persona titular, ArrayList <Persona> ocupantes){
         this.titular = titular;         //guarda en la habitacion al titular que recibio por parametro
         this.ocupantes = ocupantes;     //guarda en la habitacion a los ocupantes que recibio por parametro
-        return true;
     }
 
 

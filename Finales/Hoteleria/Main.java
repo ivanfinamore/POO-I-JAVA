@@ -53,7 +53,7 @@ public class Main {
                     int dias = sc.nextInt();
 
                     double monto = hotel.checkOut(cod, dias);
-                    if (monto == -1 || dias <= 0) {    //si la funcion devolvio codigo de error (ver motivos en checkOut en Hotel)
+                    if (monto == -1) {    //si la funcion devolvio codigo de error (ver motivos en checkOut en Hotel)
                         System.out.println("\nCodigo invalido o habitacion desocupada.");
                         break;
                     }

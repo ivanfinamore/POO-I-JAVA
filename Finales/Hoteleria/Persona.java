@@ -1,9 +1,9 @@
 public class Persona {
-    private String nombre;
-    private String apellido;
-    private String genero;
-    private String dni;
-    private int edad;
+    private final String nombre;
+    private final String apellido;
+    private final String genero;
+    private final String dni;
+    private final int edad;
 
 
     public Persona(String nombre, String apellido, String genero, String dni, int edad) {
