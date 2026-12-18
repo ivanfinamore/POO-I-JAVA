@@ -15,8 +15,8 @@ public class Main {
             opcion = sc.nextInt();
             sc.nextLine();
 
-            switch (opcion){
-                case 1: 
+            switch (opcion) {
+                case 1 -> {
                     System.out.println("\nCapacidad requerida de la habitacion: (2,3,4)");
                     int cap = sc.nextInt();
                     sc.nextLine();
@@ -26,16 +26,15 @@ public class Main {
 
                     System.out.println("\nIngresar ocupantes restantes de la habitacion");
                     ArrayList<Persona> ocupantes = new ArrayList<>();
-                    for(int i = 0; i < cap - 1; i++){
+                    for (int i = 0; i < cap - 1; i++) {
                         Persona ocupante = pedirPersona();
                         ocupantes.add(ocupante);
                     }
 
                     hotel.checkIn(cap, tit, ocupantes);
+                }
 
-                    break;
-                
-                case 2:
+                case 2 -> {
                     System.out.println("\nIngresar codigo de la habitacion: ");
                     String cod = sc.nextLine();
 
@@ -43,25 +42,19 @@ public class Main {
                     int dias = sc.nextInt();
 
                     double monto = hotel.checkOut(cod, dias);
-                    if(monto == -1){    //si la funcion devolvio codigo de error (ver motivos en checkOut en Hotel)
+                    if (monto == -1) {    //si la funcion devolvio codigo de error (ver motivos en checkOut en Hotel)
                         System.out.println("\nCodigo invalido o habitacion desocupada.");
                         break;
                     }
 
-                    System.out.println("\nMonto a pagar: $" +monto);
-                    break;
+                    System.out.println("\nMonto a pagar: $" + monto);
+                }
 
-                case 3:
-                    hotel.mostrarOcupacion();
-                    break;
-                
-                case 0:
-                    System.out.println("Saliendo...");
-                    break;
-                
-                default:
-                    System.out.println("Opcion invalida.");
-                    
+                case 3 -> hotel.mostrarOcupacion();
+
+                case 0 -> System.out.println("Saliendo...");
+
+                default -> System.out.println("Opcion invalida.");
             }
 
         } while (opcion!=0);
