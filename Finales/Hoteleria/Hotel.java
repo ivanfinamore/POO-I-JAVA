@@ -48,7 +48,10 @@ public class Hotel {
             return null;
         }
 
-        h.ocupar(titular,ocupantes);    //si se encuentra una habitacion libre de acuerdo a la capacidad requerida, se ocupa con los datos de las personas
+        if(!h.ocupar(titular,ocupantes)){   // ocupar() valida que la cantidad de ocupantes coincida con la capacidad - 1; si no coincide, no ocupa y se informa el error
+            return null;                    
+        }
+        
         return h.getCodigo();           //retorna el codigo de la habitacion
     }
 

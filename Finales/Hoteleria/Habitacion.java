@@ -25,7 +25,7 @@ public abstract class Habitacion {
 
 
     public boolean ocupar(Persona titular, ArrayList <Persona> ocupantes){
-        if (estaOcupada() || ocupantes.size() > (getCapacidad() - 1)){
+        if (estaOcupada() || ocupantes.size() != (getCapacidad() - 1)){
             return false;               
         }
 
