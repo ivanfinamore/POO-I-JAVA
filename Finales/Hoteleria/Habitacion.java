@@ -56,7 +56,7 @@ public abstract class Habitacion {
         if(estaOcupada()){
             return codigo + " - " + titular.getApellido() + ", " + titular.getNombre();
         }
-        return codigo + " - Desocupada"; 
+        return codigo + " - Desocupado"; 
     }
     
 

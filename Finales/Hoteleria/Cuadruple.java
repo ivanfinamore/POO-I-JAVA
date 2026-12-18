@@ -1,6 +1,6 @@
 public class Cuadruple extends Habitacion {
-    private final static int CAPACIDAD = 4;
-    private final static double COSTO_POR_DIA = 3500;
+    private static final int CAPACIDAD = 4;
+    private static final double COSTO_POR_DIA = 3500;
 
 
     public Cuadruple(int numero) {

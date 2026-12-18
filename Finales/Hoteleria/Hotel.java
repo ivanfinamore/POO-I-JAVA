@@ -21,8 +21,8 @@ public class Hotel {
         }
     }
 
-    //Buscar habitacion libre segun capacidad
-    public Habitacion buscarLibre(int capacidad){
+    //Buscar habitacion libre segun capacidad (metodo interno)
+    private Habitacion buscarLibre(int capacidad){
         for (Habitacion h : habitaciones){
             if (h.getCapacidad() == capacidad && !h.estaOcupada()){
                 return h;
@@ -31,8 +31,8 @@ public class Hotel {
         return null;
     }
 
-    //Buscar habitacion por codigo
-    public Habitacion buscarPorCodigo(String codigo){
+    //Buscar habitacion por codigo (metodo interno)
+    private Habitacion buscarPorCodigo(String codigo){
         for (Habitacion h : habitaciones){
             if (h.getCodigo().equalsIgnoreCase(codigo)){
                 return h;
@@ -56,7 +56,7 @@ public class Hotel {
     public double checkOut(String codigo, int dias){
         Habitacion h = buscarPorCodigo(codigo);
 
-        if (h == null || !h.estaOcupada()){ //si el codigo no existe o la habitacion esta desocupada, devuelve codigo de error
+        if (h == null || !h.estaOcupada() || dias <= 0){ //si el codigo no existe, la habitacion esta desocupada, o la cantidad de dias es 0 devuelve codigo de error
             return -1;
         }
         

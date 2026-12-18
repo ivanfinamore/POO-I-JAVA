@@ -1,6 +1,6 @@
 public class Triple extends Habitacion {
-    private final static int CAPACIDAD = 3;
-    private final static double COSTO_POR_DIA = 2800;
+    private static final int CAPACIDAD = 3;
+    private static final double COSTO_POR_DIA = 2800;
 
 
     public Triple(int numero) {

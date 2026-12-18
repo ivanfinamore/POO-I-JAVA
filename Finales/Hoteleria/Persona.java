@@ -22,19 +22,14 @@ public class Persona {
     public int getEdad() { return edad; }
 
 
-    public void setNombre(String nombre) { this.nombre = nombre; }
-    public void setApellido(String apellido) { this.apellido = apellido; }
-    public void setGenero(String genero) { this.genero = genero; }
-    public void setDni(String dni) { this.dni = dni; } 
-    public void setEdad(int edad) { this.edad = edad; }
-
-
     
     public boolean esJubilado(){
         if (getGenero().equalsIgnoreCase("f")){
             return getEdad() >= 65;
+        } else if (getGenero().equalsIgnoreCase("m")) {
+            return getEdad() >= 70;
         }
-        return getEdad() >= 70;
+        return false;
     }
 
 

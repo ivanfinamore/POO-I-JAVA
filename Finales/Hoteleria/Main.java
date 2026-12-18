@@ -17,9 +17,14 @@ public class Main {
 
             switch (opcion) {
                 case 1 -> {
-                    System.out.println("\nCapacidad requerida de la habitacion: (2,3,4)");
+                    System.out.println("\nCapacidad que desea de la habitacion: (2, 3, o 4 personas)");
                     int cap = sc.nextInt();
                     sc.nextLine();
+
+                    if (cap<=1 || cap>=5){
+                        System.out.println("Error en la cantidad de personas ingresadas (2, 3 o 4 personas unicamente)");
+                        break;
+                    }
 
                     System.out.println("\nTitular");
                     Persona tit = pedirPersona();
@@ -31,7 +36,13 @@ public class Main {
                         ocupantes.add(ocupante);
                     }
 
-                    hotel.checkIn(cap, tit, ocupantes);
+                    String codigo = hotel.checkIn(cap, tit, ocupantes);
+
+                    if (codigo == null){
+                        System.out.println("No hay habitaciones disponibles.");
+                    } else {
+                        System.out.println("Habitacion asignada: " +codigo);
+                    }
                 }
 
                 case 2 -> {
@@ -42,7 +53,7 @@ public class Main {
                     int dias = sc.nextInt();
 
                     double monto = hotel.checkOut(cod, dias);
-                    if (monto == -1) {    //si la funcion devolvio codigo de error (ver motivos en checkOut en Hotel)
+                    if (monto == -1 || dias <= 0) {    //si la funcion devolvio codigo de error (ver motivos en checkOut en Hotel)
                         System.out.println("\nCodigo invalido o habitacion desocupada.");
                         break;
                     }
